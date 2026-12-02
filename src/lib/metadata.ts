@@ -17,13 +17,14 @@ export function buildMetadata({
     alternates: { canonical: path },
     openGraph: {
       type: "website",
-      url: path,
+      url: `${siteUrl}${path === "/" ? "/" : path}`,
       title: full,
       description,
       siteName: profile.name,
       locale: "en_US",
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${profile.name}, Digital Project Manager and Web Developer` }],
     },
-    twitter: { card: "summary_large_image", title: full, description },
+    twitter: { card: "summary_large_image", title: full, description, images: ["/opengraph-image"] },
   };
 }
 
@@ -60,4 +61,24 @@ export const websiteJsonLd = {
   url: siteUrl,
   description: siteDescription,
   inLanguage: "en",
+};
+
+export const breadcrumbJsonLd = (items: { name: string; path: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((it, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: it.name,
+    item: `${siteUrl}${it.path}`,
+  })),
+});
+
+export const profilePageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: `${siteUrl}/about`,
+  name: `${profile.name}: Professional Profile`,
+  inLanguage: "en",
+  mainEntity: { "@type": "Person", name: profile.name, jobTitle: profile.title, url: siteUrl },
 };

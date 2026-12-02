@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { profile } from "@/data/profile";
 import { metrics, formatMetric } from "@/data/metrics";
 import { experience } from "@/data/experience";
-import { buildMetadata } from "@/lib/metadata";
+import { breadcrumbJsonLd, buildMetadata, profilePageJsonLd } from "@/lib/metadata";
 import { Button } from "@/components/ui/button";
 import { AboutMonogram } from "@/components/sections/about-section";
 
@@ -15,6 +15,10 @@ export const metadata: Metadata = buildMetadata({
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-5xl px-5 pb-24 pt-32 sm:px-8 sm:pt-40">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([profilePageJsonLd, breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Profile", path: "/about" }])]) }}
+      />
       <p className="eyebrow">Professional Profile</p>
       <h1 className="h-hero mt-4">{profile.name}</h1>
       <p className="mt-4 text-xl text-ink-2">{profile.title}</p>

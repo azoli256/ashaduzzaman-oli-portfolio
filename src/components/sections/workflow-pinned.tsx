@@ -200,7 +200,7 @@ export function WorkflowPinned({ steps }: { steps: PillarItem[] }) {
                     <button
                       type="button"
                       onClick={() => go(i)}
-                      aria-label={`Go to stage ${i + 1}: ${st.title}`}
+                      aria-label={`0${i + 1} ${st.title}`}
                       aria-current={on ? "step" : undefined}
                       className={cn("relative z-10 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border bg-bg font-mono text-xs transition-all duration-500", i <= active ? "border-cyan text-cyan" : "border-line text-muted hover:border-cyan/60", on && "scale-125 shadow-[0_0_0_7px_rgba(34,197,234,0.15),0_0_30px_rgba(34,197,234,0.5)]")}
                     >

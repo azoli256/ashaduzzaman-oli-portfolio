@@ -109,7 +109,7 @@ export function AboutScene({ paragraphs, eyebrow, heading }: { paragraphs: strin
 
       // Desktop: one long scrubbed timeline inside a sticky stage.
       mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-        const split = SplitText.create(paragraphsEls, { type: "words" });
+        const split = SplitText.create(paragraphsEls, { type: "words", aria: "none" });
         const words = split.words;
         const n = Math.max(2, words.length);
         const state = { p: 0 };
@@ -131,7 +131,7 @@ export function AboutScene({ paragraphs, eyebrow, heading }: { paragraphs: strin
         place(0);
         gsap.to(state, { p: 1, ease: "none", onUpdate: () => place(state.p), scrollTrigger: { trigger: orbitEl, start: "top 85%", end: "bottom 35%", scrub: 0.6 } });
         paragraphsEls.forEach((p) => {
-          const split = SplitText.create(p, { type: "words" });
+          const split = SplitText.create(p, { type: "words", aria: "none" });
           gsap.fromTo(split.words, { opacity: 0.14 }, { opacity: 1, ease: "none", stagger: 0.06, scrollTrigger: { trigger: p, start: "top 88%", end: "bottom 55%", scrub: 0.5 } });
         });
       });

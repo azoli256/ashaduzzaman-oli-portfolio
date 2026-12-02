@@ -142,17 +142,15 @@ export function AdvantageExplorer({ items, detail }: { items: PillarItem[]; deta
             <div className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-line" />
             <motion.div className="absolute left-0 top-1/2 h-[2px] -translate-y-1/2 bg-gradient-to-r from-cyan via-blue to-violet" animate={{ width: `${pct(active)}%` }} transition={{ type: "spring", stiffness: 160, damping: 24 }} />
             {items.map((it, i) => (
-              <button
+              <span
                 key={it.title}
-                type="button"
-                tabIndex={-1}
                 aria-hidden
                 className="group absolute top-1/2 -translate-x-1/2 -translate-y-1/2 p-3"
                 style={{ left: `${pct(i)}%` }}
               >
                 <span className={cn("block size-3 rounded-full border transition-all duration-300 group-hover:scale-150", i <= active ? "border-cyan bg-cyan" : "border-ink-2/40 bg-bg")} />
                 <span className={cn("absolute left-1/2 top-9 -translate-x-1/2 whitespace-nowrap font-mono text-[0.68rem] uppercase tracking-[0.14em] transition-colors", i === active ? "text-ink" : "text-muted group-hover:text-ink-2")}>{detail[i]?.label}</span>
-              </button>
+              </span>
             ))}
             <motion.span
               aria-hidden

@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import { Button } from "@/components/ui/button";
+
+export const metadata: Metadata = {
+  title: "Page not found | Ashaduzzaman Oli",
+  description: "This page does not exist.",
+  robots: { index: false, follow: false },
+  alternates: {},
+};
 
 export default function NotFound() {
   return (

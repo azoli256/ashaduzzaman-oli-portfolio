@@ -80,7 +80,6 @@ export function RatingBadge({ rating, reviews, href }: Props) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.35 }}
         className="group relative block overflow-hidden rounded-2xl border border-amber-300/30 bg-gradient-to-br from-amber-300/[0.12] via-white/[0.04] to-cyan/[0.08] p-4 pr-5 shadow-[0_0_50px_-14px_rgba(255,182,46,0.55)] backdrop-blur-md transition-shadow duration-500 hover:shadow-[0_0_70px_-8px_rgba(255,182,46,0.85)] sm:p-5"
-        aria-label={`Rated ${rating} out of 5 from ${reviews.toLocaleString("en-US")}+ verified Fiverr client reviews. Opens Fiverr profile in a new tab.`}
       >
         <span aria-hidden className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-[1100ms] group-hover:translate-x-full" />
         <div className="flex items-center gap-4 sm:gap-5">
@@ -98,7 +97,7 @@ export function RatingBadge({ rating, reviews, href }: Props) {
             </p>
           </div>
         </div>
-        <span className="sr-only"> (opens in a new tab)</span>
+        <span className="sr-only"> Rated {rating} out of 5. Opens in a new tab.</span>
       </motion.a>
     </div>
   );

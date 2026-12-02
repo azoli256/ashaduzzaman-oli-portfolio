@@ -94,7 +94,6 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
-            aria-label="Open quick navigation (Ctrl or Command plus K)"
             className="hidden min-h-10 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-white/[0.03] px-3.5 text-sm text-ink-2 transition hover:border-cyan/50 hover:text-ink xl:inline-flex"
           >
             Search

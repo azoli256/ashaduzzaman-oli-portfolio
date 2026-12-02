@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getProject, projects } from "@/data/projects";
-import { buildMetadata } from "@/lib/metadata";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/metadata";
 import { hostname } from "@/lib/utils";
 import { SiteViewer } from "@/components/ui/site-viewer";
 
@@ -50,6 +50,10 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
   return (
     <article className="mx-auto max-w-6xl px-5 pb-24 pt-32 sm:px-8 sm:pt-40">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Selected Work", path: "/#work" }, { name: p.name, path: `/projects/${p.slug}` }])) }}
+      />
       <Link href="/#work" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-2 hover:text-cyan"><ArrowLeft size={16} /> All work</Link>
       <header className="mt-6">
         {meta.length > 0 && <p className="eyebrow">{meta.join(" · ")}</p>}
