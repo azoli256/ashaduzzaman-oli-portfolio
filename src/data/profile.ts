@@ -21,5 +21,5 @@ export const profile: Profile = {
 
 /** Canonical domain. Set NEXT_PUBLIC_SITE_URL in Vercel when a custom domain is connected. */
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://ashaduzzaman-oli-portfolio.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://azoli.site"
 ).replace(/\/$/, "");
